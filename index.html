@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WalkieTalkie | Walk, Talk, Publish</title>
+  <meta name="description" content="Walk the route. Talk naturally. Publish the tour. All in minutes." />
+  <link rel="canonical" href="https://walkietalkie-app.netlify.app/" />
+
+  <!-- Open Graph (Facebook, LinkedIn, iMessage, Slack, WhatsApp) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WalkieTalkie" />
+  <meta property="og:title" content="WalkieTalkie | Walk, Talk, Publish" />
+  <meta property="og:description" content="Walk the route. Talk naturally. Publish the tour. All in minutes." />
+  <meta property="og:url" content="https://walkietalkie-app.netlify.app/" />
+  <meta property="og:image" content="https://walkietalkie-app.netlify.app/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="WalkieTalkie - turn your favourite place into a rich tour, and publish it in minutes." />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="WalkieTalkie | Walk, Talk, Publish" />
+  <meta name="twitter:description" content="Walk the route. Talk naturally. Publish the tour. All in minutes." />
+  <meta name="twitter:image" content="https://walkietalkie-app.netlify.app/assets/og-image.png" />
+
+  <link rel="icon" href="assets/logos/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- ============================================================
+       HOME — landing layout ONLY.
+       Every colour / type size / radius / space comes from the tokens
+       in css/styles.css. Layout: full-bleed hero video → horizontal
+       walk→talk→capture step-through → promo poster → two static posters
+       + proofbar → pill marquee → one split download card → footer.
+       ============================================================ -->
+  <style>
+    :root {
+      --gutter: var(--frame-pad);
+    }
+
+    .lp2 {
+      padding-top: var(--sitebar-h);
+      overflow-x: clip;
+    }
+
+    /* hero sits below the nav, never under it */
+    .lpwrap {
+      max-width: var(--frame);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+    }
+
+    .narrow {
+      max-width: 760px;
+      margin-inline: auto;
+    }
+
+    .lp-section {
+      padding: var(--section-y) 0;
+    }
+
+    .lp-section--line {
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .cta-row {
+      display: flex;
+      align-items: center;
+      gap: var(--s4);
+      flex-wrap: wrap;
+    }
+
+    /* ---- HERO: full-bleed video with the tagline + one CTA overlaid ---- */
+    .hero2 {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2 / 1;
+      /* a little wider than 16:9 */
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    /* override .media defaults so the trailer fills the whole banner
+       (margin:0 kills the <figure> UA margin, which was insetting it 40px/17px) */
+    .hero2__media {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      background: #060606;
+    }
+
+    .hero2__media video,
+    .hero2__media img.poster {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero2__scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.4) 32%, rgba(0, 0, 0, 0) 62%);
+    }
+
+    .hero2__inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding-bottom: clamp(64px, 9vh, 124px);
+    }
+
+    /* copy bottom-left, CTAs bottom-right (Apple Vision Pro style) */
+    .hero2__bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--s6);
+      flex-wrap: wrap;
+    }
+
+    /* max-width caps the column: the logo SVG carries an intrinsic width="1560",
+       which would otherwise blow the copy out to full width and wrap the CTAs */
+    .hero2__copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--s3);
+      flex: 0 1 auto;
+      min-width: 0;
+      max-width: 600px;
+    }
+
+    /* one-line lockup is ~11.8:1, so it needs a wide box to read at a decent height */
+    .hero2__logo {
+      width: 560px;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin-bottom: var(--s2);
+      filter: drop-shadow(0 3px 18px rgba(0, 0, 0, 0.45));
+    }
+
+    /* volume + play-from-start sit in the CTA row, level with the Download button */
+    .hero2 .mute--inline {
+      width: 48px;
+      height: 48px;
+    }
+
+    /* the hero copy line — the only text over the footage (the WALK. TALK.
+       PUBLISH. lede was removed). --fs-md (17px), width matched to the logo
+       (560px) so it reads as a clean 2-line block right under it. */
+    .hero2__sub {
+      color: rgba(241, 238, 229, 0.9);
+      font-size: var(--fs-md);
+      line-height: 1.5;
+      max-width: 560px;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero2 .hero__lede {
+      color: var(--accent);
+      max-width: none;
+      margin-top: 0;
+      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero2 .cta-row {
+      margin-top: 0;
+    }
+
+    .hero2 .btn {
+      font-size: var(--fs-md);
+      padding: 11px 24px;
+    }
+
+    /* glass ghost button so it holds over the footage */
+    .hero2 .btn--ghost {
+      color: #f6f3ea;
+      border-color: rgba(241, 238, 229, 0.45);
+      background: rgba(21, 21, 21, 0.35);
+      backdrop-filter: blur(10px) saturate(1.2);
+      -webkit-backdrop-filter: blur(10px) saturate(1.2);
+    }
+
+    .hero2 .btn--ghost:hover {
+      border-color: #f6f3ea;
+      background: rgba(21, 21, 21, 0.6);
+    }
+
+    /* ---- STEP-THROUGH: walk -> talk -> capture ---- */
+    .steps {
+      display: flex;
+      align-items: flex-start;
+      gap: clamp(30px, 4vw, 56px);
+    }
+
+    .step {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--s3);
+    }
+
+    .step__media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--line);
+      background: radial-gradient(120% 90% at 50% 0%, rgba(244, 242, 17, 0.06), transparent 60%), var(--surface);
+      display: grid;
+      place-items: center;
+    }
+
+    .step__media .num {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: clamp(64px, 8vw, 108px);
+      font-weight: var(--fw-bold);
+      color: rgba(244, 242, 17, 0.09);
+      letter-spacing: -0.04em;
+      font-feature-settings: "tnum" 1;
+    }
+
+    .step__dot {
+      position: relative;
+      z-index: 1;
+      width: 46px;
+      height: 46px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      background: var(--surface);
+      /* static panel -> Surface (2026-07-23) */
+    }
+
+    .step__dot span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 0 rgba(244, 242, 17, 0.5);
+      animation: pulse 2.4s var(--ease) infinite;
+    }
+
+    .step__soon {
+      position: absolute;
+      bottom: 12px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: var(--fs-sm);
+      color: var(--grey-dim);
+      letter-spacing: 0.05em;
+    }
+
+    .step__n {
+      font-size: var(--fs-sm);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      font-weight: var(--fw-med);
+      margin-top: var(--s2);
+    }
+
+    .step__title {
+      font-size: var(--fs-md);
+      font-weight: var(--fw-med);
+      color: var(--text);
+      margin: 0;
+      letter-spacing: -0.012em;
+    }
+
+    .step__body {
+      font-size: var(--fs-sm);
+      color: var(--grey);
+      line-height: 1.5;
+    }
+
+    /* ---- widescreen promo poster, 2:1 landscape (source is 2236x1262 ≈ 1.77:1,
+       so cover trims a little off the top/bottom) ---- */
+    .promo {
+      margin: 0;
+      aspect-ratio: 2 / 1;
+      border-radius: var(--r-sm);
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+
+    .promo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ---- TWO STATIC POSTERS — both 16:9 landscape ---- */
+    .posters {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(28px, 4vw, 60px);
+      align-items: start;
+    }
+
+    .poster-card {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--s4);
+    }
+
+    .poster-frame {
+      aspect-ratio: 16 / 9;
+      border-radius: var(--r-sm);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #060606;
+    }
+
+    .poster-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* the tour shot is a portrait phone capture — contain it so it isn't cropped to a sliver */
+    .poster-card--phone .poster-frame img {
+      object-fit: contain;
+    }
+
+    .poster-cap {
+      font-size: var(--fs-sm);
+      color: var(--accent);
+      font-weight: var(--fw-med);
+      text-align: center;
+    }
+
+    .poster-cap .muted {
+      color: var(--grey-dim);
+      font-weight: 400;
+    }
+
+    /* ---- proof band: the numbers + a nudge to the product story ---- */
+    .proofbar {
+      margin-top: var(--rhythm-group);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      padding: clamp(18px, 2.2vw, 26px) clamp(22px, 3vw, 34px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s4) var(--s5);
+      flex-wrap: wrap;
+      text-align: left;
+    }
+
+    .proofbar__stats {
+      display: flex;
+      align-items: center;
+      gap: var(--s4);
+      flex-wrap: wrap;
+      font-size: var(--fs-md);
+      color: var(--grey);
+    }
+
+    .proofbar__stats b {
+      color: var(--accent);
+      font-weight: var(--fw-bold);
+      font-feature-settings: "tnum" 1;
+    }
+
+    .proofbar__sep {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--grey-dim);
+      flex: 0 0 auto;
+    }
+
+    .proofbar__cta {
+      font-size: var(--fs-md);
+      color: var(--grey);
+    }
+
+    .proofbar__cta b {
+      color: var(--text);
+      font-weight: var(--fw-med);
+      border-bottom: 1px solid var(--accent-line);
+      padding-bottom: 1px;
+      transition: color 0.25s var(--ease);
+    }
+
+    .proofbar__cta:hover b {
+      color: var(--accent);
+    }
+
+    /* ---- use-case pills: full-bleed auto-scrolling marquee ---- */
+    .pill-marquee {
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    }
+
+    .pill-track {
+      display: flex;
+      gap: 10px;
+      width: max-content;
+      animation: pill-scroll 52s linear infinite;
+    }
+
+    .pill-marquee:hover .pill-track {
+      animation-play-state: paused;
+    }
+
+    .pill-group {
+      display: flex;
+      gap: 10px;
+      flex: 0 0 auto;
+    }
+
+    /* -50% minus half the 10px gap = exactly one group + one gap, so it loops seamlessly */
+    @keyframes pill-scroll {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(calc(-50% - 5px));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pill-track {
+        animation: none;
+      }
+    }
+
+    .pill {
+      padding: 11px 20px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-size: var(--fs-md);
+      font-weight: var(--fw-med);
+      color: var(--text);
+      letter-spacing: -0.005em;
+      transition: border-color 0.3s var(--ease), background 0.3s var(--ease);
+    }
+
+    .pill:hover {
+      border-color: var(--accent-line);
+      background: var(--surface-2);
+    }
+
+    /* ---- DOWNLOAD: two SEPARATE cards, Android | iOS ---- */
+    .dl2 {
+      display: grid;
+      /* minmax(0,1fr) keeps a true 50/50 split — plain 1fr lets the wider
+         "Android Setup Guide" button push its column out */
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      /* a normal, comfortable gap between the two cards — clear but not far apart */
+      gap: var(--s4);
+      max-width: 720px;
+      margin-inline: auto;
+    }
+
+    /* each half is its own card. The three blocks — head (enclosed logo + platform
+       name + devices), steps, buttons — are separated by ONE shared gap (--s6), so
+       the rhythm reads deliberate and the card is naturally portrait (no forced
+       min-height / no empty void). margin-top:auto on .dl2__actions still keeps the
+       two cards' buttons level when their step counts differ. */
+    .dl2__half {
+      padding: clamp(28px, 3vw, 38px) clamp(22px, 2.6vw, 34px);
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      text-align: left;
+      gap: var(--s6);
+      border: 1px solid var(--line);
+      border-radius: var(--r-xl);
+      background: radial-gradient(90% 130% at 50% 0%, rgba(244, 242, 17, 0.05), transparent 55%), var(--surface);
+    }
+
+    /* head = enclosed logo tile + [platform name / devices]. Both tiles are the
+       same size, so both heads are the same height and the step rows below start
+       at the same Y (Android 1 aligns with iOS star, 2 with 1, 3 with 2). */
+    .dl2__head {
+      display: flex;
+      align-items: center;
+      gap: var(--s4);
+    }
+
+    /* the logo enclosure — a rounded tile with a soft top glow, matching the card's
+       own surface treatment; the yellow mark sits centred inside */
+    .dl2__img {
+      flex: 0 0 auto;
+      width: 64px;
+      height: 64px;
+      border-radius: var(--r-lg);
+      border: 1px solid var(--line);
+      background: radial-gradient(120% 90% at 50% 0%, rgba(244, 242, 17, 0.08), transparent 60%), var(--surface);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+    }
+
+    /* sized by HEIGHT so the wide robot head and the compact apple read matched
+       inside the tile (their ink heights line up: the apple fills ~78% of its box) */
+    .dl2__img svg {
+      width: auto;
+      fill: currentColor;
+    }
+
+    .dl2__half--android .dl2__img svg {
+      /* 90% of its previous width (~50px), height auto so it scales proportionally;
+         the tile's place-items:center keeps it centred + middle-aligned */
+      width: 45px;
+      height: auto;
+    }
+
+    .dl2__half--ios .dl2__img svg {
+      height: 34px;
+    }
+
+    .dl2__headtext {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .dl2__title {
+      font-size: var(--fs-lg);
+      font-weight: var(--fw-bold);
+      line-height: var(--lh-lg);
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin: 0;
+    }
+
+    /* the devices / versions line under the platform name */
+    .dl2__sub {
+      font-size: var(--fs-sm);
+      color: var(--grey);
+      letter-spacing: -0.005em;
+    }
+
+    .dl2__steps {
+      list-style: decimal;
+      /* styles.css resets ul but NOT ol, so the ol keeps its UA margin-top (~1em);
+         that was making the star -> list gap larger than the list's own item gap.
+         Zeroing it leaves only the flex gap, so the two spacings match. */
+      margin: 0;
+      padding-left: 1.35em;
+      display: flex;
+      flex-direction: column;
+      /* --s2 (8px) matches .dl2__guide's gap, so the star line -> list gap equals
+         the gap between numbered items in the iOS box */
+      gap: var(--s2);
+      font-size: var(--fs-sm);
+      color: var(--grey);
+    }
+
+    .dl2__steps li {
+      line-height: 1.5;
+    }
+
+    .dl2__steps li::marker {
+      color: var(--accent);
+      font-weight: var(--fw-med);
+    }
+
+    /* margin-top:auto pins both buttons to the foot so the halves stay level */
+    .dl2 .btn {
+      justify-content: center;
+    }
+
+    /* two buttons per half, STACKED — the app file on top, the setup guide below —
+       pinned to the bottom so both cards stay level regardless of step length */
+    .dl2__actions {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--s2);
+      align-items: stretch;
+    }
+
+    .dl2__actions .btn {
+      /* both buttons match the Setup-Guide (ghost) button — same size and weight */
+      font-size: var(--fs-sm);
+      font-weight: var(--fw-med);
+    }
+
+    /* iOS caveat: a starred, bullet-style line above the numbered steps */
+    .dl2__guide {
+      display: flex;
+      flex-direction: column;
+      gap: var(--s2);
+    }
+
+    .dl2__req {
+      position: relative;
+      padding-left: 1.35em;
+      font-size: var(--fs-sm);
+      line-height: 1.5;
+      color: var(--grey);
+    }
+
+    .dl2__req .accent {
+      position: absolute;
+      left: 0;
+      font-weight: var(--fw-bold);
+      color: var(--accent);
+    }
+
+    /* bolded key actions inside the steps / caveat, lifted to the heading colour */
+    .dl2__steps strong,
+    .dl2__req strong {
+      font-weight: var(--fw-bold);
+      color: var(--text);
+    }
+
+    @media (max-width: 900px) {
+      .steps {
+        flex-direction: column;
+        gap: clamp(24px, 6vw, 40px);
+      }
+
+      .step {
+        flex-direction: row;
+        align-items: center;
+        gap: var(--s5);
+      }
+
+      .step__media {
+        flex: 0 0 42%;
+      }
+
+      .posters,
+      .dl2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Below 1080px the SHARED styles.css already pads .layout by --sitebar-h to
+       clear the fixed nav, and .lp2 pads by the same amount again -> an 80px
+       band of dead black above the hero. Drop ours; .layout's is enough. */
+    @media (max-width: 1080px) {
+      .lp2 {
+        padding-top: 0;
+      }
+    }
+
+    /* ---- PHONE HERO (Apple-style portrait) -- DESKTOP IS UNTOUCHED ----
+       The 2:1 ratio is a landscape shape: at 375px it makes the hero only 188px
+       tall while its content needs ~363px, so overflow:hidden was CLIPPING the
+       wordmark and tagline entirely -- only the buttons survived. Measured:
+       content stops fitting below ~600px, so 700px is the breakpoint with room
+       to spare. Phones get a TALL portrait hero with the copy stacked and
+       centred over the footage, the way apple.com does it. */
+    @media (max-width: 700px) {
+      .hero2 {
+        aspect-ratio: auto;
+        /* the landscape ratio is what broke it */
+        min-height: 82svh;
+        /* svh: stable when mobile browser chrome hides */
+        align-items: flex-end;
+      }
+
+      /* let the footage read at the top; deepen the scrim so the copy holds */
+      .hero2__scrim {
+        background: linear-gradient(to top,
+            rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.72) 26%, rgba(0, 0, 0, 0.25) 55%, rgba(0, 0, 0, 0) 78%);
+      }
+
+      .hero2__inner {
+        padding-bottom: clamp(28px, 5vh, 48px);
+      }
+
+      /* stack instead of side-by-side, and centre it */
+      .hero2__bar {
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        text-align: center;
+        gap: var(--s5);
+      }
+
+      .hero2__copy {
+        align-items: center;
+        text-align: center;
+        max-width: none;
+        width: 100%;
+        gap: var(--s4);
+      }
+
+      /* the lockup is ~11.8:1 -- cap it by width so it can't dominate the frame */
+      .hero2__logo {
+        width: min(320px, 82%);
+        margin-bottom: 0;
+      }
+
+      .hero2 .hero__lede {
+        font-size: var(--fs-lg);
+        text-wrap: balance;
+      }
+
+      .cta-row {
+        justify-content: center;
+        width: 100%;
+      }
+
+      /* Download + "See how it works" side by side, controls beneath them */
+      .hero2 .btn {
+        flex: 0 1 auto;
+      }
+    }
+
+    @media (max-width: 400px) {
+
+      /* narrowest phones: let the two CTAs go full-width rather than squeeze */
+      .hero2 .cta-row .btn {
+        flex: 1 1 100%;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .step {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .step__media {
+        flex: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+
+    <!-- ===================== GLOBAL TOP BAR ===================== -->
+    <header class="sitebar">
+      <a class="sitebar__brand" href="/" aria-label="WalkieTalkie - home">
+        <img class="combination" src="assets/logos/combination.svg" alt="WalkieTalkie" />
+      </a>
+      <nav class="sitebar__nav" aria-label="Site">
+        <a class="sitebar__link is-current" href="/">Home</a>
+        <a class="sitebar__link" href="/product-story">Product Story</a>
+      </nav>
+      <a class="btn btn--primary sitebar__cta" href="#download">Download</a>
+    </header>
+
+    <!-- ===================== HOME ===================== -->
+    <main class="lp2">
+
+      <!-- ============ HERO (full-bleed video) ============ -->
+      <section class="hero2" id="top">
+        <figure class="media hero2__media" data-video="assets/video/hero-home.mp4"
+          data-poster="assets/video/hero-home.jpg" data-controls="#hero-controls">
+          <button class="play" aria-label="Play hero film">
+            <span class="play__btn"><svg viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+              </svg></span>
+          </button>
+        </figure>
+        <div class="hero2__scrim"></div>
+        <div class="hero2__inner">
+          <div class="lpwrap hero2__bar">
+            <div class="hero2__copy">
+              <img class="hero2__logo" src="assets/logos/oneliner_yellow.svg" alt="WalkieTalkie" />
+              <p class="hero2__sub">Turn a simple walk into a rich, immersive tour with AI that understands your route,
+                narration, and moments along the way.</p>
+            </div>
+            <!-- main.js appends the volume + play-from-start controls here -->
+            <div class="cta-row" id="hero-controls">
+              <a class="btn btn--ghost" href="#how">See how it works</a>
+              <a class="btn btn--primary" href="#download">Download</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ STEP-THROUGH: walk -> talk -> capture ============ -->
+      <section class="lp-section" id="how">
+        <div class="lpwrap">
+          <div class="narrow center stack" style="margin-bottom: var(--rhythm-group);">
+            <span class="eyebrow">How it works</span>
+            <p class="display">Walk it. Talk it. Publish it.</p>
+            <p class="body secondary">Three simple moves. The app records everything in the background - you just walk
+              and talk.</p>
+          </div>
+          <div class="steps">
+            <div class="step reveal">
+              <div class="step__media">
+                <span class="num">01</span>
+                <span class="step__dot"><span></span></span>
+                <span class="step__soon">Clip coming soon</span>
+              </div>
+              <span class="step__n">Step 01</span>
+              <h3 class="step__title">Walk the route</h3>
+              <p class="step__body">Set out and the app traces your path with GPS - no map-fiddling, no waypoints to
+                drop.</p>
+            </div>
+            <div class="step reveal" data-delay="1">
+              <div class="step__media">
+                <span class="num">02</span>
+                <span class="step__dot"><span></span></span>
+                <span class="step__soon">Clip coming soon</span>
+              </div>
+              <span class="step__n">Step 02</span>
+              <h3 class="step__title">Talk naturally</h3>
+              <p class="step__body">Say what you'd tell a friend. Every note is transcribed and pinned to where you said
+                it.</p>
+            </div>
+            <div class="step reveal" data-delay="2">
+              <div class="step__media">
+                <span class="num">03</span>
+                <span class="step__dot"><span></span></span>
+                <span class="step__soon">Clip coming soon</span>
+              </div>
+              <span class="step__n">Step 03</span>
+              <h3 class="step__title">Publish the tour</h3>
+              <p class="step__body">The app turns your walk into a finished, narrated tour. Give it a look, then
+                publish and share.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ WIDESCREEN PROMO POSTER ============ -->
+      <section class="lp-section lp-section--line">
+        <div class="lpwrap">
+          <figure class="promo reveal">
+            <img src="assets/img/promo_2.png" alt="WalkieTalkie promo" />
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ TWO POSTERS (static) ============ -->
+      <section class="lp-section lp-section--line">
+        <div class="lpwrap">
+          <div class="narrow center stack" style="margin-bottom: var(--rhythm-group);">
+            <span class="eyebrow">See it in action</span>
+            <p class="display">The tour &amp; the tool</p>
+          </div>
+          <div class="posters">
+            <figure class="poster-card poster-card--phone reveal">
+              <div class="poster-frame"><img src="assets/video/tour-preview.jpg"
+                  alt="A finished tour preview on the phone" /></div>
+              <figcaption class="poster-cap">Tour preview <span class="muted">- the finished walk, on your phone.</span>
+              </figcaption>
+            </figure>
+            <figure class="poster-card poster-card--desk reveal" data-delay="1">
+              <div class="poster-frame"><img src="assets/video/admin-tool.jpg" alt="The admin review tool" /></div>
+              <figcaption class="poster-cap">Admin review tool <span class="muted">- a human signs off before anything
+                  publishes.</span></figcaption>
+            </figure>
+          </div>
+          <div class="proofbar reveal">
+            <div class="proofbar__stats">
+              <span><b>1,200+</b> tours</span>
+              <span class="proofbar__sep" aria-hidden="true"></span>
+              <span><b>40+</b> cities</span>
+              <span class="proofbar__sep" aria-hidden="true"></span>
+              <span><b>4.2 / 5</b> average rating</span>
+            </div>
+            <a class="proofbar__cta" href="/product-story">Curious how the pipeline works end to end? <b>Read the
+                product story</b> &rarr;</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ BEYOND DEX ============ -->
+      <section class="lp-section lp-section--line center">
+        <div class="lpwrap">
+          <div class="narrow stack">
+            <p class="display">Made for any place.</p>
+            <p class="body secondary">Initially built for <a class="dexlink" href="https://dex.headout.com/"
+                target="_blank" rel="noopener">Dex</a>, but the workflow isn't limited. Anyone who knows a place can
+              create and publish a self-guided tour. <span class="accent">The best stories about a place come from the
+                people who know it.</span></p>
+          </div>
+        </div>
+        <div class="pill-marquee reveal" style="margin-top: var(--rhythm-group);">
+          <div class="pill-track">
+            <div class="pill-group">
+              <span class="pill">Campus guides</span>
+              <span class="pill">Food crawls</span>
+              <span class="pill">Museum walks</span>
+              <span class="pill">History tours</span>
+              <span class="pill">Hiking trails</span>
+              <span class="pill">Venue walkthroughs</span>
+              <span class="pill">Office onboarding</span>
+              <span class="pill">Neighbourhood walks</span>
+              <span class="pill">Street art trails</span>
+              <span class="pill">Architecture walks</span>
+              <span class="pill">Market tours</span>
+              <span class="pill">Coffee crawls</span>
+              <span class="pill">Film locations</span>
+              <span class="pill">Botanical gardens</span>
+              <span class="pill">Temple trails</span>
+              <span class="pill">Nature reserves</span>
+              <span class="pill">Wine routes</span>
+              <span class="pill">Ghost tours</span>
+            </div>
+            <div class="pill-group" aria-hidden="true">
+              <span class="pill">Campus guides</span>
+              <span class="pill">Food crawls</span>
+              <span class="pill">Museum walks</span>
+              <span class="pill">History tours</span>
+              <span class="pill">Hiking trails</span>
+              <span class="pill">Venue walkthroughs</span>
+              <span class="pill">Office onboarding</span>
+              <span class="pill">Neighbourhood walks</span>
+              <span class="pill">Street art trails</span>
+              <span class="pill">Architecture walks</span>
+              <span class="pill">Market tours</span>
+              <span class="pill">Coffee crawls</span>
+              <span class="pill">Film locations</span>
+              <span class="pill">Botanical gardens</span>
+              <span class="pill">Temple trails</span>
+              <span class="pill">Nature reserves</span>
+              <span class="pill">Wine routes</span>
+              <span class="pill">Ghost tours</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ DOWNLOAD (one card, hairline split) ============ -->
+      <section class="lp-section lp-section--line" id="download">
+        <div class="lpwrap">
+          <div class="narrow center stack" style="margin-bottom: var(--rhythm-group);">
+            <span class="eyebrow">Get the app</span>
+            <p class="display">One app, either platform.</p>
+            <p class="body secondary">Free to download. Walk your first tour today.</p>
+          </div>
+          <div class="dl2 reveal">
+            <div class="dl2__half dl2__half--android">
+              <div class="dl2__head">
+                <div class="dl2__img" aria-hidden="true">
+                  <svg viewBox="0 0 918.6 515.1">
+                    <path
+                      d="M918.6 515.1h-918.6c14.7-155.7 103.7-288.7 235.1-359.9l-76.2-132c-4.3-7.4-1.8-16.8 5.6-21.1s16.8-1.8 21.1 5.6l77.2 133.7c58.9-26.9 125.2-41.9 196.5-41.9s137.6 15 196.5 41.9l77.2-133.7c4.2-7.4 13.7-9.9 21-5.6s9.9 13.7 5.6 21.1l-76.2 132c131.5 71.2 220.5 204.2 235.2 359.9zm-248.5-129c21.3 0 38.6-17.3 38.5-38.5 0-21.2-17.2-38.5-38.5-38.5-21.2 0-38.5 17.2-38.5 38.5 0 21.2 17.2 38.5 38.5 38.5zm-421.7 0c21.3 0 38.6-17.3 38.5-38.5 0-21.2-17.2-38.5-38.5-38.5-21.2 0-38.5 17.2-38.5 38.5 0 21.2 17.2 38.5 38.5 38.5z" />
+                  </svg>
+                </div>
+                <div class="dl2__headtext">
+                  <h3 class="dl2__title">Android</h3>
+                  <p class="dl2__sub">Requires Android 7.0 or later</p>
+                </div>
+              </div>
+              <ol class="dl2__steps">
+                <li><strong>Download the APK</strong> on your phone and open it.</li>
+                <li>Allow installs from this source when asked.</li>
+                <li>Tap <strong>"Install anyway"</strong> past Play Protect, then open.</li>
+              </ol>
+              <div class="dl2__actions">
+                <a class="btn btn--primary" href="assets/downloads/WalkieTalkie-Android.apk" download>Download APK</a>
+                <a class="btn btn--ghost" href="assets/downloads/Install-WalkieTalkie-Android.pdf" download>Android
+                  Setup Guide</a>
+              </div>
+            </div>
+            <div class="dl2__half dl2__half--ios">
+              <div class="dl2__head">
+                <div class="dl2__img" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M17.05 12.9c-.03-2.6 2.13-3.85 2.22-3.9-1.21-1.77-3.1-2.01-3.77-2.04-1.6-.16-3.13.94-3.94.94-.81 0-1.72-.92-3.06-.9-1.57.03-3.02.92-3.82 2.34-1.63 2.82-.42 7 1.17 9.29.78 1.12 1.7 2.38 2.9 2.34 1.17-.05 1.61-.76 3.02-.76 1.4 0 1.8.76 3.06.73 1.26-.02 2.06-1.15 2.83-2.27.89-1.3 1.26-2.56 1.28-2.62-.03-.01-2.45-.94-2.48-3.72Zm-2.6-6.83c.65-.79 1.09-1.89.97-2.98-.94.04-2.07.63-2.74 1.41-.6.7-1.13 1.82-.99 2.89 1.05.08 2.12-.53 2.76-1.32Z" />
+                  </svg>
+                </div>
+                <div class="dl2__headtext">
+                  <h3 class="dl2__title">iPhone</h3>
+                  <p class="dl2__sub">Requires iOS 15.1 or later</p>
+                </div>
+              </div>
+              <div class="dl2__guide">
+                <p class="dl2__req"><span class="accent">&#9733;</span> You <strong>need a Mac</strong> to run this on
+                  an iPhone.</p>
+                <ol class="dl2__steps">
+                  <li>On Mac, set up using <strong>Terminal + Xcode</strong>.</li>
+                  <li>Connect your iPhone via USB and press Run.</li>
+                </ol>
+              </div>
+              <div class="dl2__actions">
+                <a class="btn btn--primary" href="assets/downloads/WalkieTalkie-iOS.zip" download>Download ZIP</a>
+                <a class="btn btn--ghost" href="assets/downloads/Install-WalkieTalkie-iOS.pdf" download>iOS Setup
+                  Guide</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+      <div class="footer__actions">
+        <a class="btn btn--primary" href="#download">Download</a>
+        <a class="btn btn--ghost" href="/product-story">Read the product story</a>
+        <a class="btn btn--ghost" href="https://www.linkedin.com/in/ipsitachoudhury/" target="_blank" rel="noopener">Get
+          in touch</a>
+      </div>
+      <img class="footer__oneline" src="assets/logos/oneliner_yellow.svg" alt="WalkieTalkie" />
+    </footer>
+
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>
